@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الزر الأحمر - من تصنيع ادم عيسى</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            max-width: 500px;
+            width: 90%;
+        }
+        
+        /* شاشة البداية */
+        .start-screen {
+            text-align: center;
+        }
+        
+        .manufacturer {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(45deg, #f3f3f3, #e0e0e0);
+            border-radius: 10px;
+            font-weight: bold;
+            border: 2px solid #ff0000;
+        }
+        
+        .terms-box {
+            background-color: #f9f9f9;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            text-align: right;
+        }
+        
+        .terms-box h3 {
+            color: #ff0000;
+            margin-top: 0;
+            border-bottom: 2px solid #ff0000;
+            padding-bottom: 10px;
+        }
+        
+        .terms-box ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        
+        .terms-box li {
+            margin: 15px 0;
+            padding: 10px;
+            background-color: #fff;
+            border-right: 4px solid #ff0000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .terms-box li::before {
+            content: "⚠️";
+            margin-left: 10px;
+        }
+        
+        .agreement {
+            margin: 20px 0;
+            padding: 15px;
+            background-color: #e8f0fe;
+            border-radius: 8px;
+        }
+        
+        .agreement label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            font-size: 18px;
+        }
+        
+        .agreement input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+        
+        .start-btn {
+            background-color: #ccc;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 20px;
+            border-radius: 5px;
+            cursor: not-allowed;
+            transition: all 0.3s;
+            opacity: 0.5;
+            width: 100%;
+        }
+        
+        .start-btn.active {
+            background-color: #4CAF50;
+            cursor: pointer;
+            opacity: 1;
+        }
+        
+        .start-btn.active:hover {
+            background-color: #45a049;
+            transform: scale(1.02);
+        }
+        
+        /* شاشة اللعبة */
+        .game-screen {
+            text-align: center;
+            display: none;
+        }
+        
+        .game-header {
+            margin-bottom: 30px;
+            color: #333;
+        }
+        
+        .counter {
+            font-size: 72px;
+            margin: 20px 0;
+            color: #333;
+            background: linear-gradient(45deg, #f3f3f3, #e0e0e0);
+            padding: 20px;
+            border-radius: 10px;
+            border: 3px solid #ff0000;
+        }
+        
+        .red-button {
+            background-color: #ff0000;
+            color: white;
+            border: none;
+            padding: 20px 60px;
+            font-size: 24px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(255,0,0,0.3);
+            margin: 20px 0;
+        }
+        
+        .red-button:hover {
+            background-color: #cc0000;
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(255,0,0,0.4);
+        }
+        
+        .red-button:active {
+            transform: scale(0.95);
+        }
+        
+        .back-btn {
+            background-color: #666;
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        
+        .back-btn:hover {
+            background-color: #555;
+        }
+        
+        .warning-message {
+            color: #ff0000;
+            margin: 10px 0;
+            font-size: 14px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- شاشة البداية مع الشروط -->
+        <div id="startScreen" class="start-screen">
+            <div class="manufacturer">
+                🔴 من تصنيع ادم عيسى 🔴
+            </div>
+            
+            <div class="terms-box">
+                <h3>📋 شروط الاستخدام:</h3>
+                <ul>
+                    <li><strong>عدم الغش:</strong> يمنع منعاً باتاً استخدام أي طرق للغش</li>
+                    <li><strong>عدم استخدام AutoClicker:</strong> يمنع استخدام برامج النقر الآلي</li>
+                    <li><strong>الالتزام:</strong> أي مخالفة للشروط تؤدي إلى فقدان التقدم</li>
+                </ul>
+            </div>
+            
+            <div class="agreement">
+                <label>
+                    <input type="checkbox" id="agreeCheckbox">
+                    <span>✅ أوافق على جميع الشروط والأحكام</span>
+                </label>
+            </div>
+            
+            <div id="warningMessage" class="warning-message">
+                ⚠️ يجب الموافقة على الشروط أولاً
+            </div>
+            
+            <button id="startBtn" class="start-btn" disabled>
+                🚀 ابدأ اللعبة
+            </button>
+        </div>
+        
+        <!-- شاشة اللعبة (الزر الأحمر والعداد) -->
+        <div id="gameScreen" class="game-screen">
+            <div class="game-header">
+                <h2>🔥 العداد التفاعلي 🔥</h2>
+                <p>من تصنيع ادم عيسى</p>
+            </div>
+            
+            <div class="counter" id="counter">0</div>
+            
+            <button class="red-button" id="clickButton">
+                اضغط هنا
+            </button>
+            
+            <div>
+                <small>عدد النقرات: <span id="clickCount">0</span></small>
+            </div>
+            
+            <button class="back-btn" id="backBtn">
+                🔙 العودة للشروط
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // الحصول على العناصر
+        const startScreen = document.getElementById('startScreen');
+        const gameScreen = document.getElementById('gameScreen');
+        const agreeCheckbox = document.getElementById('agreeCheckbox');
+        const startBtn = document.getElementById('startBtn');
+        const warningMessage = document.getElementById('warningMessage');
+        const backBtn = document.getElementById('backBtn');
+        
+        // عناصر العداد
+        let counter = 0;
+        const counterElement = document.getElementById('counter');
+        const clickButton = document.getElementById('clickButton');
+        const clickCount = document.getElementById('clickCount');
+        
+        // تفعيل زر البدء عند الموافقة على الشروط
+        agreeCheckbox.addEventListener('change', function() {
+            if (this.checked) {
+                startBtn.disabled = false;
+                startBtn.classList.add('active');
+                warningMessage.style.display = 'none';
+            } else {
+                startBtn.disabled = true;
+                startBtn.classList.remove('active');
+            }
+        });
+        
+        // زر البدء - ينتقل إلى شاشة اللعبة
+        startBtn.addEventListener('click', function() {
+            if (!startBtn.disabled) {
+                startScreen.style.display = 'none';
+                gameScreen.style.display = 'block';
+                // إعادة تعيين العداد
+                counter = 0;
+                counterElement.textContent = counter;
+                if (clickCount) clickCount.textContent = counter;
+            }
+        });
+        
+        // إظهار تحذير إذا حاول الضغط على زر البدء بدون موافقة
+        startBtn.addEventListener('mouseover', function() {
+            if (startBtn.disabled) {
+                warningMessage.style.display = 'block';
+            }
+        });
+        
+        startBtn.addEventListener('mouseout', function() {
+            if (startBtn.disabled) {
+                warningMessage.style.display = 'none';
+            }
+        });
+        
+        // العودة لشاشة البداية
+        backBtn.addEventListener('click', function() {
+            gameScreen.style.display = 'none';
+            startScreen.style.display = 'block';
+            // إلغاء تحديد checkbox عند العودة
+            agreeCheckbox.checked = false;
+            startBtn.disabled = true;
+            startBtn.classList.remove('active');
+        });
+        
+        // زر النقر الأحمر - يزيد العداد
+        if (clickButton) {
+            clickButton.addEventListener('click', function() {
+                counter++;
+                counterElement.textContent = counter;
+                if (clickCount) clickCount.textContent = counter;
+                
+                // إضافة تأثير بصري صغير
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 100);
+            });
+        }
+        
+        // منع النقر الآلي (حماية بسيطة)
+        let lastClick = 0;
+        clickButton.addEventListener('click', function() {
+            const now = Date.now();
+            if (now - lastClick < 50) { // أقل من 50 ميلي ثانية بين النقرات
+                alert('⚠️ تحذير: تم اكتشاف نقر سريع جداً! الرجاء عدم استخدام AutoClicker');
+                counter = Math.max(0, counter - 1); // خصم نقطة كعقاب
+                counterElement.textContent = counter;
+                if (clickCount) clickCount.textContent = counter;
+            }
+            lastClick = now;
+        });
+    </script>
+</body>
+</html>
